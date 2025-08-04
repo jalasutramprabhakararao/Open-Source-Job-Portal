@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, Github, Mail, Phone } from 'lucide-react';
+import { Briefcase, Github, Mail } from 'lucide-react';
 
 const Footer = () => {
   return (
