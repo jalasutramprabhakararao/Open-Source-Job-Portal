@@ -1,23 +1,24 @@
 # Open Source Job Portal
 
-A comprehensive job portal website that connects job seekers with employers, built with Django (backend) and React (frontend).
+A comprehensive job portal website that connects job seekers with employers, built with Django REST Framework (backend) and React (frontend).
 
-## Features
+## ✨ Features
 
-- **User Authentication**: Registration and login for job seekers and employers
+- **JWT Authentication**: Secure user authentication with JSON Web Tokens
+- **Role-based Access Control**: Separate flows for job seekers and employers
 - **Job Management**: Employers can create, edit, and manage job listings
-- **Job Search**: Advanced search and filtering capabilities for job seekers
-- **Application System**: Job seekers can apply for jobs and track applications
-- **User Dashboards**: Separate dashboards for job seekers and employers
-- **User Profiles**: Detailed profiles with skills, experience, and contact information
-- **Responsive Design**: Mobile-friendly interface
+- **Job Search & Filtering**: Advanced search with multiple filtering options
+- **Application System**: Job seekers can apply and track applications
+- **Employer Dashboard**: Manage jobs, view applications, and update status
+- **Responsive Design**: Mobile-first approach for all devices
 
-## Tech Stack
+## 🛠 Tech Stack
 
-- **Frontend**: React, HTML5, CSS3, JavaScript
-- **Backend**: Django, Django REST Framework
+- **Frontend**: React, React Router, Axios, Material-UI
+- **Backend**: Django REST Framework, Django ORM
+- **Authentication**: JWT (JSON Web Tokens)
 - **Database**: SQLite (development), PostgreSQL (production)
-- **Authentication**: Django's built-in authentication system
+- **API Documentation**: Built-in DRF Browsable API
 
 ## Project Structure
 
@@ -36,24 +37,66 @@ job-portal/
 └── README.md
 ```
 
-## Installation
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.8+
+- Node.js 14+
+- pip (Python package manager)
+- npm or yarn
 
 ### Backend Setup
 1. Navigate to the backend directory
-2. Install dependencies: `pip install -r requirements.txt`
-3. Run migrations: `python manage.py migrate`
-4. Create superuser: `python manage.py createsuperuser`
-5. Start server: `python manage.py runserver`
+2. Create a virtual environment: `python -m venv venv`
+3. Activate virtual environment:
+   - Windows: `.\venv\Scripts\activate`
+   - Unix/MacOS: `source venv/bin/activate`
+4. Install dependencies: `pip install -r requirements.txt`
+5. Run migrations: `python manage.py migrate`
+6. Create superuser: `python manage.py createsuperuser`
+7. Start development server: `python manage.py runserver`
 
 ### Frontend Setup
 1. Navigate to the frontend directory
-2. Install dependencies: `npm install`
-3. Start development server: `npm start`
+2. Install dependencies: `npm install` or `yarn install`
+3. Start development server: `npm start` or `yarn start`
 
-## Contributing
+## 🔌 API Endpoints
 
-This is an open-source project. Contributions are welcome!
+### Authentication
+- `POST /api/token/` - Obtain JWT token (login)
+- `POST /api/token/refresh/` - Refresh JWT token
+- `POST /api/register/` - Register new user
 
-## License
+### Jobs
+- `GET /api/jobs/` - List all jobs
+- `POST /api/jobs/` - Create new job (employer only)
+- `GET /api/jobs/{id}/` - Get job details
+- `PUT /api/jobs/{id}/` - Update job (employer only)
+- `DELETE /api/jobs/{id}/` - Delete job (employer only)
 
-MIT License
+### Applications
+- `GET /api/applications/` - List user's applications
+- `POST /api/jobs/{id}/apply/` - Apply for a job
+- `GET /api/employer/applications/` - List job applications (employer)
+- `PATCH /api/applications/{id}/` - Update application status (employer)
+
+## 🤝 Contributing
+
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+## 📧 Contact
+
+Your Name - [@your_twitter](https://twitter.com/your_username) - email@example.com
+
+Project Link: [https://github.com/yourusername/job-portal](https://github.com/yourusername/job-portal)
