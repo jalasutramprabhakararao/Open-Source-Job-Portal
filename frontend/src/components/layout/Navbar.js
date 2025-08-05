@@ -17,7 +17,7 @@ const Navbar = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <nav className="bg-white shadow-lg sticky top-0 z-50">
+    <div className="bg-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
@@ -41,14 +41,30 @@ const Navbar = () => {
                 </Link>
                 
                 {isEmployer && (
-                  <>
-                    <Link to="/create-job" className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium">
-                      Post Job
-                    </Link>
-                    <Link to="/my-jobs" className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium">
-                      My Jobs
-                    </Link>
-                  </>
+                  <div className="relative group">
+                    <button className="flex items-center text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium">
+                      <span>Employer</span>
+                      <svg className="ml-1 h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+                      </svg>
+                    </button>
+                    <div className="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                      <div className="py-1">
+                        <Link to="/employer/dashboard" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                          <Briefcase className="h-4 w-4 mr-2" />
+                          Dashboard
+                        </Link>
+                        <Link to="/create-job" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Post New Job
+                        </Link>
+                        <Link to="/my-jobs" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                          <FileText className="h-4 w-4 mr-2" />
+                          My Job Postings
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
                 )}
                 
                 {isJobSeeker && (
@@ -129,18 +145,34 @@ const Navbar = () => {
                   {isEmployer && (
                     <>
                       <Link
+                        to="/employer/dashboard"
+                        className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <span className="flex items-center">
+                          <Briefcase className="h-4 w-4 mr-2" />
+                          Dashboard
+                        </span>
+                      </Link>
+                      <Link
                         to="/create-job"
                         className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600"
                         onClick={() => setIsOpen(false)}
                       >
-                        Post Job
+                        <span className="flex items-center">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Post New Job
+                        </span>
                       </Link>
                       <Link
                         to="/my-jobs"
                         className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600"
                         onClick={() => setIsOpen(false)}
                       >
-                        My Jobs
+                        <span className="flex items-center">
+                          <FileText className="h-4 w-4 mr-2" />
+                          My Job Postings
+                        </span>
                       </Link>
                     </>
                   )}
@@ -191,7 +223,7 @@ const Navbar = () => {
           </div>
         )}
       </div>
-    </nav>
+    </div>
   );
 };
 

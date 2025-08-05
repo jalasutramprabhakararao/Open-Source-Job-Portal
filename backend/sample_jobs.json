@@ -1,0 +1,497 @@
+[
+{
+  "model": "accounts.user",
+  "pk": 100,
+  "fields": {
+    "username": "democorp",
+    "email": "hr@democorp.com",
+    "first_name": "Demo",
+    "last_name": "Corporation",
+    "user_type": "employer",
+    "phone": "555-0123",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "date_joined": "2025-01-01T00:00:00Z",
+    "password": "pbkdf2_sha256$600000$demo123$abcd1234"
+  }
+},
+{
+  "model": "accounts.employerprofile",
+  "pk": 1,
+  "fields": {
+    "user": 100,
+    "company_name": "Demo Corporation",
+    "company_description": "Leading technology solutions provider",
+    "company_website": "https://democorp.com",
+    "company_size": "100-500",
+    "industry": "Technology",
+    "location": "San Francisco, CA"
+  }
+},
+{
+  "model": "jobs.jobcategory",
+  "pk": 1,
+  "fields": {
+    "name": "Software Development",
+    "description": "Software development and engineering roles"
+  }
+},
+{
+  "model": "jobs.jobcategory",
+  "pk": 2,
+  "fields": {
+    "name": "Data Science",
+    "description": "Data science and analytics roles"
+  }
+},
+{
+  "model": "jobs.jobcategory",
+  "pk": 3,
+  "fields": {
+    "name": "Marketing",
+    "description": "Marketing and digital marketing roles"
+  }
+},
+{
+  "model": "jobs.jobcategory",
+  "pk": 4,
+  "fields": {
+    "name": "Design",
+    "description": "UI/UX and graphic design roles"
+  }
+},
+{
+  "model": "jobs.jobcategory",
+  "pk": 5,
+  "fields": {
+    "name": "Sales",
+    "description": "Sales and business development roles"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 1,
+  "fields": {
+    "title": "Senior Python Developer",
+    "description": "We are looking for an experienced Python developer to join our backend team.",
+    "requirements": "5+ years Python experience, Django expertise, PostgreSQL knowledge",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "senior",
+    "location": "San Francisco, CA",
+    "salary_min": "90000.00",
+    "salary_max": "130000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 2,
+  "fields": {
+    "title": "React Frontend Developer",
+    "description": "Join our frontend team to build amazing user interfaces using React.",
+    "requirements": "3+ years React experience, TypeScript, modern CSS",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Remote",
+    "salary_min": "70000.00",
+    "salary_max": "100000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 3,
+  "fields": {
+    "title": "Data Scientist",
+    "description": "Analyze large datasets and build predictive models using machine learning.",
+    "requirements": "Master's in Data Science, Python/R, Machine Learning, SQL",
+    "company": 100,
+    "category": 2,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "New York, NY",
+    "salary_min": "85000.00",
+    "salary_max": "120000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 4,
+  "fields": {
+    "title": "Digital Marketing Manager",
+    "description": "Lead digital marketing efforts including SEO, SEM, and social media.",
+    "requirements": "4+ years digital marketing experience, Google Ads, SEO expertise",
+    "company": 100,
+    "category": 3,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Austin, TX",
+    "salary_min": "60000.00",
+    "salary_max": "85000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 5,
+  "fields": {
+    "title": "UX/UI Designer",
+    "description": "Design intuitive user interfaces for web and mobile applications.",
+    "requirements": "3+ years UX/UI experience, Figma/Sketch, portfolio required",
+    "company": 100,
+    "category": 4,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Seattle, WA",
+    "salary_min": "65000.00",
+    "salary_max": "90000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 6,
+  "fields": {
+    "title": "DevOps Engineer",
+    "description": "Manage cloud infrastructure and CI/CD pipelines.",
+    "requirements": "AWS/Azure experience, Docker/Kubernetes, 4+ years experience",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "senior",
+    "location": "Denver, CO",
+    "salary_min": "95000.00",
+    "salary_max": "135000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 7,
+  "fields": {
+    "title": "Sales Representative",
+    "description": "Drive revenue growth by identifying new business opportunities.",
+    "requirements": "2+ years sales experience, excellent communication skills",
+    "company": 100,
+    "category": 5,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Chicago, IL",
+    "salary_min": "45000.00",
+    "salary_max": "70000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 8,
+  "fields": {
+    "title": "Full Stack Developer",
+    "description": "Work on both frontend and backend development of web applications.",
+    "requirements": "4+ years full stack experience, React/Node.js, databases",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "San Diego, CA",
+    "salary_min": "85000.00",
+    "salary_max": "115000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 9,
+  "fields": {
+    "title": "Product Manager",
+    "description": "Lead product strategy and roadmap development.",
+    "requirements": "5+ years product management experience, Agile/Scrum",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "senior",
+    "location": "San Francisco, CA",
+    "salary_min": "110000.00",
+    "salary_max": "150000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 10,
+  "fields": {
+    "title": "Machine Learning Engineer",
+    "description": "Build and deploy ML models at scale using cutting-edge technologies.",
+    "requirements": "Master's in CS/ML, Python, TensorFlow/PyTorch, cloud platforms",
+    "company": 100,
+    "category": 2,
+    "job_type": "full_time",
+    "experience_level": "senior",
+    "location": "San Francisco, CA",
+    "salary_min": "120000.00",
+    "salary_max": "160000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 11,
+  "fields": {
+    "title": "iOS Developer",
+    "description": "Develop native iOS applications using Swift for millions of users.",
+    "requirements": "3+ years iOS development, Swift, Xcode, App Store experience",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Los Angeles, CA",
+    "salary_min": "80000.00",
+    "salary_max": "110000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 12,
+  "fields": {
+    "title": "Graphic Designer",
+    "description": "Create visual designs for digital and print media.",
+    "requirements": "2+ years experience, Adobe Creative Suite, portfolio required",
+    "company": 100,
+    "category": 4,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Miami, FL",
+    "salary_min": "40000.00",
+    "salary_max": "55000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 13,
+  "fields": {
+    "title": "Business Analyst",
+    "description": "Analyze business processes and bridge business needs with technical solutions.",
+    "requirements": "3+ years BA experience, SQL, requirements gathering, Agile",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Dallas, TX",
+    "salary_min": "65000.00",
+    "salary_max": "85000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 14,
+  "fields": {
+    "title": "QA Engineer",
+    "description": "Ensure software quality through manual and automated testing.",
+    "requirements": "2+ years QA experience, test automation, Selenium",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Remote",
+    "salary_min": "50000.00",
+    "salary_max": "70000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 15,
+  "fields": {
+    "title": "Social Media Manager",
+    "description": "Manage social media presence and create engaging content.",
+    "requirements": "2+ years social media experience, content creation, analytics",
+    "company": 100,
+    "category": 3,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Nashville, TN",
+    "salary_min": "40000.00",
+    "salary_max": "55000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 16,
+  "fields": {
+    "title": "Database Administrator",
+    "description": "Manage database systems ensuring data integrity and performance.",
+    "requirements": "4+ years DBA experience, SQL Server/PostgreSQL, backup/recovery",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "senior",
+    "location": "Minneapolis, MN",
+    "salary_min": "80000.00",
+    "salary_max": "110000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 17,
+  "fields": {
+    "title": "Account Executive",
+    "description": "Manage key client accounts and drive revenue growth.",
+    "requirements": "4+ years account management, B2B sales experience",
+    "company": 100,
+    "category": 5,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Philadelphia, PA",
+    "salary_min": "70000.00",
+    "salary_max": "95000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 18,
+  "fields": {
+    "title": "Content Marketing Specialist",
+    "description": "Create engaging content and develop content strategy.",
+    "requirements": "2+ years content marketing, SEO knowledge, writing skills",
+    "company": 100,
+    "category": 3,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Portland, OR",
+    "salary_min": "45000.00",
+    "salary_max": "60000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 19,
+  "fields": {
+    "title": "Backend Developer",
+    "description": "Build scalable backend systems and APIs.",
+    "requirements": "3+ years backend development, Python/Java, databases, APIs",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Boston, MA",
+    "salary_min": "75000.00",
+    "salary_max": "105000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 20,
+  "fields": {
+    "title": "Data Analyst",
+    "description": "Analyze data to provide business insights and recommendations.",
+    "requirements": "2+ years data analysis, SQL, Excel, visualization tools",
+    "company": 100,
+    "category": 2,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Atlanta, GA",
+    "salary_min": "55000.00",
+    "salary_max": "75000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 21,
+  "fields": {
+    "title": "Web Designer",
+    "description": "Design and develop responsive websites and web applications.",
+    "requirements": "2+ years web design, HTML/CSS, responsive design, Adobe tools",
+    "company": 100,
+    "category": 4,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Phoenix, AZ",
+    "salary_min": "45000.00",
+    "salary_max": "65000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 22,
+  "fields": {
+    "title": "Sales Manager",
+    "description": "Lead sales team and develop sales strategies to meet targets.",
+    "requirements": "5+ years sales experience, leadership skills, CRM proficiency",
+    "company": 100,
+    "category": 5,
+    "job_type": "full_time",
+    "experience_level": "senior",
+    "location": "Houston, TX",
+    "salary_min": "80000.00",
+    "salary_max": "120000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 23,
+  "fields": {
+    "title": "Technical Writer",
+    "description": "Create technical documentation and user guides.",
+    "requirements": "2+ years technical writing, API documentation, Markdown",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "junior",
+    "location": "Remote",
+    "salary_min": "50000.00",
+    "salary_max": "70000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 24,
+  "fields": {
+    "title": "Brand Manager",
+    "description": "Develop and execute brand strategies to enhance brand awareness.",
+    "requirements": "4+ years brand management, marketing strategy, creative skills",
+    "company": 100,
+    "category": 3,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "Los Angeles, CA",
+    "salary_min": "65000.00",
+    "salary_max": "90000.00",
+    "status": "active"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 25,
+  "fields": {
+    "title": "Java Developer",
+    "description": "Develop enterprise Java applications and microservices.",
+    "requirements": "3+ years Java development, Spring Framework, microservices",
+    "company": 100,
+    "category": 1,
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "location": "San Francisco, CA",
+    "salary_min": "75000.00",
+    "salary_max": "105000.00",
+    "status": "active"
+  }
+}
+]

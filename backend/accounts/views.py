@@ -13,6 +13,7 @@ from .serializers import (
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def register(request):
+    print(f"Registration request data: {request.data}")  # Debug logging
     serializer = UserRegistrationSerializer(data=request.data)
     if serializer.is_valid():
         user = serializer.save()
@@ -22,6 +23,7 @@ def register(request):
             'refresh': str(refresh),
             'access': str(refresh.access_token),
         }, status=status.HTTP_201_CREATED)
+    print(f"Registration validation errors: {serializer.errors}")  # Debug logging
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['POST'])
@@ -75,8 +77,42 @@ class EmployerProfileView(generics.RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
     
     def get_object(self):
-        profile, created = EmployerProfile.objects.get_or_create(
-            user=self.request.user,
-            defaults={'company_name': ''}
-        )
-        return profile
+        try:
+            return self.request.user.employer_profile
+        except EmployerProfile.DoesNotExist:
+            raise serializers.ValidationError({
+                'error': 'profile_not_found',
+                'message': 'Employer profile does not exist',
+                'action_required': 'create_profile'
+            })
+    
+    def get(self, request, *args, **kwargs):
+        try:
+            return super().get(request, *args, **kwargs)
+        except serializers.ValidationError as e:
+            return Response(e.detail, status=status.HTTP_404_NOT_FOUND)
+    
+    def post(self, request, *args, **kwargs):
+        # Handle profile creation
+        if hasattr(request.user, 'employer_profile'):
+            return Response(
+                {'error': 'Profile already exists'}, 
+                status=status.HTTP_400_BAD_REQUEST
+            )
+            
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(user=request.user)
+        
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    def patch(self, request, *args, **kwargs):
+        try:
+            return super().patch(request, *args, **kwargs)
+        except serializers.ValidationError as e:
+            return Response(e.detail, status=status.HTTP_404_NOT_FOUND)
+    
+    def perform_update(self, serializer):
+        # Add any additional validation before saving
+        instance = serializer.save()
+        return instance

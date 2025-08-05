@@ -16,7 +16,14 @@ const Register = () => {
     first_name: '',
     last_name: '',
     phone: '',
-    user_type: initialUserType
+    user_type: initialUserType,
+    // Employer profile fields
+    company_name: '',
+    company_description: '',
+    company_website: '',
+    company_size: '',
+    industry: '',
+    location: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -206,7 +213,7 @@ const Register = () => {
 
             <div>
               <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
-                Phone Number (Optional)
+                Phone Number
               </label>
               <input
                 id="phone"
@@ -221,6 +228,123 @@ const Register = () => {
                 <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
               )}
             </div>
+            
+            {/* Employer Profile Fields */}
+            {formData.user_type === 'employer' && (
+              <div className="space-y-4 pt-4 border-t border-gray-200">
+                <h3 className="text-lg font-medium text-gray-900">Company Information</h3>
+                
+                <div>
+                  <label htmlFor="company_name" className="block text-sm font-medium text-gray-700">
+                    Company Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="company_name"
+                    name="company_name"
+                    type="text"
+                    required={formData.user_type === 'employer'}
+                    value={formData.company_name}
+                    onChange={handleChange}
+                    className="input mt-1"
+                    placeholder="Acme Inc."
+                  />
+                  {errors.company_name && (
+                    <p className="mt-1 text-sm text-red-600">{errors.company_name}</p>
+                  )}
+                </div>
+                
+                <div>
+                  <label htmlFor="company_description" className="block text-sm font-medium text-gray-700">
+                    Company Description <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    id="company_description"
+                    name="company_description"
+                    rows={3}
+                    required={formData.user_type === 'employer'}
+                    value={formData.company_description}
+                    onChange={handleChange}
+                    className="input mt-1"
+                    placeholder="Tell us about your company..."
+                  />
+                  {errors.company_description && (
+                    <p className="mt-1 text-sm text-red-600">{errors.company_description}</p>
+                  )}
+                </div>
+                
+                <div>
+                  <label htmlFor="company_website" className="block text-sm font-medium text-gray-700">
+                    Company Website
+                  </label>
+                  <input
+                    id="company_website"
+                    name="company_website"
+                    type="url"
+                    value={formData.company_website}
+                    onChange={handleChange}
+                    className="input mt-1"
+                    placeholder="https://example.com"
+                  />
+                  {errors.company_website && (
+                    <p className="mt-1 text-sm text-red-600">{errors.company_website}</p>
+                  )}
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="company_size" className="block text-sm font-medium text-gray-700">
+                      Company Size
+                    </label>
+                    <select
+                      id="company_size"
+                      name="company_size"
+                      value={formData.company_size}
+                      onChange={handleChange}
+                      className="input mt-1"
+                    >
+                      <option value="">Select size</option>
+                      <option value="1-10">1-10 employees</option>
+                      <option value="11-50">11-50 employees</option>
+                      <option value="51-200">51-200 employees</option>
+                      <option value="201-500">201-500 employees</option>
+                      <option value="501-1000">501-1000 employees</option>
+                      <option value="1001-5000">1001-5000 employees</option>
+                      <option value="5001+">5001+ employees</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="industry" className="block text-sm font-medium text-gray-700">
+                      Industry
+                    </label>
+                    <input
+                      id="industry"
+                      name="industry"
+                      type="text"
+                      value={formData.industry}
+                      onChange={handleChange}
+                      className="input mt-1"
+                      placeholder="e.g., Technology, Healthcare"
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <label htmlFor="location" className="block text-sm font-medium text-gray-700">
+                    Location
+                  </label>
+                  <input
+                    id="location"
+                    name="location"
+                    type="text"
+                    value={formData.location}
+                    onChange={handleChange}
+                    className="input mt-1"
+                    placeholder="City, Country"
+                  />
+                </div>
+              </div>
+            )}
 
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700">

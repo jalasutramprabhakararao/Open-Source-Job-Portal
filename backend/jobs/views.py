@@ -27,9 +27,34 @@ class JobListCreateView(generics.ListCreateAPIView):
         return [permissions.AllowAny()]
     
     def perform_create(self, serializer):
-        if self.request.user.user_type != 'employer':
-            raise permissions.PermissionDenied("Only employers can create job postings")
-        serializer.save()
+        user = self.request.user
+        
+        # Check if user is an employer
+        if user.user_type != 'employer':
+            raise permissions.PermissionDenied({
+                'error': 'invalid_user_type',
+                'message': 'Only employers can create job postings',
+                'required_type': 'employer',
+                'current_type': user.user_type
+            })
+        
+        # Check if employer profile exists and is complete
+        try:
+            profile = user.employer_profile
+            if not all([profile.company_name, profile.company_description]):
+                raise permissions.PermissionDenied({
+                    'error': 'incomplete_profile',
+                    'message': 'Please complete your employer profile before posting jobs',
+                    'profile_url': '/employer/profile/complete/'
+                })
+        except user._meta.model.employer_profile.RelatedObjectDoesNotExist:
+            raise permissions.PermissionDenied({
+                'error': 'missing_profile',
+                'message': 'Please create your employer profile before posting jobs',
+                'profile_url': '/employer/profile/create/'
+            })
+        
+        serializer.save(company=user)
 
 class JobDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Job.objects.all()

@@ -9,11 +9,13 @@ import JobDetail from './pages/JobDetail';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import EmployerDashboard from './pages/EmployerDashboard';
 import Profile from './pages/Profile';
 import CreateJob from './pages/CreateJob';
 import MyJobs from './pages/MyJobs';
 import MyApplications from './pages/MyApplications';
 import ProtectedRoute from './components/auth/ProtectedRoute';
+import EmployerRoute from './components/auth/EmployerRoute';
 import LoadingSpinner from './components/common/LoadingSpinner';
 
 function App() {
@@ -49,10 +51,10 @@ function App() {
               <Profile />
             </ProtectedRoute>
           } />
-          <Route path="/create-job" element={
-            <ProtectedRoute requiredUserType="employer">
-              <CreateJob />
-            </ProtectedRoute>
+          <Route path="/employer/dashboard" element={
+            <EmployerRoute>
+              <EmployerDashboard />
+            </EmployerRoute>
           } />
           <Route path="/my-jobs" element={
             <ProtectedRoute requiredUserType="employer">

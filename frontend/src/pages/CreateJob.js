@@ -6,6 +6,22 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 
+// Helper function to get CSRF token from cookies
+const getCookie = (name) => {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + '=')) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+};
+
 const CreateJob = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -49,26 +65,72 @@ const CreateJob = () => {
     }));
   };
 
+  const [errors, setErrors] = useState({});
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrors({});
 
     try {
-      const submitData = { ...formData };
-      
-      // Convert empty strings to null for optional numeric fields
-      if (!submitData.salary_min) submitData.salary_min = null;
-      if (!submitData.salary_max) submitData.salary_max = null;
-      if (!submitData.category) submitData.category = null;
-      if (!submitData.application_deadline) submitData.application_deadline = null;
+      const submitData = { 
+        ...formData,
+        // Convert empty strings to null for optional fields
+        salary_min: formData.salary_min || null,
+        salary_max: formData.salary_max || null,
+        category: formData.category || null,
+        application_deadline: formData.application_deadline || null,
+        skills_required: formData.skills_required.split(',').map(skill => skill.trim()).filter(Boolean)
+      };
 
-      const response = await axios.post('/jobs/', submitData);
+      const response = await axios.post('/api/jobs/', submitData, {
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCookie('csrftoken')
+        }
+      });
+      
       toast.success('Job posted successfully!');
       navigate(`/jobs/${response.data.id}`);
     } catch (error) {
-      const message = error.response?.data?.detail || 'Failed to create job posting';
-      toast.error(message);
       console.error('Error creating job:', error.response?.data);
+      
+      // Handle validation errors
+      if (error.response?.status === 400) {
+        // Field-specific validation errors
+        if (error.response.data) {
+          setErrors(error.response.data);
+          // Show the first error message
+          const firstError = Object.values(error.response.data)[0];
+          if (Array.isArray(firstError)) {
+            toast.error(firstError[0]);
+          } else if (typeof firstError === 'string') {
+            toast.error(firstError);
+          } else if (firstError.message) {
+            toast.error(firstError.message);
+          } else {
+            toast.error('Please correct the errors in the form');
+          }
+        } else {
+          toast.error('Invalid form data. Please check your inputs.');
+        }
+      } else if (error.response?.status === 403) {
+        // Permission denied - likely missing employer profile
+        const errorData = error.response.data;
+        if (errorData.profile_url) {
+          // Redirect to profile completion if needed
+          navigate(errorData.profile_url);
+        }
+        toast.error(errorData.message || 'You need to complete your employer profile first');
+      } else if (error.response?.status === 401) {
+        // Not authenticated
+        toast.error('Please log in to post a job');
+        navigate('/login', { state: { from: '/create-job' } });
+      } else {
+        // Other errors
+        const message = error.response?.data?.detail || error.message || 'Failed to create job posting';
+        toast.error(message);
+      }
     } finally {
       setLoading(false);
     }
@@ -116,10 +178,15 @@ const CreateJob = () => {
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
-                    className="input"
+                    className={`input ${errors.title ? 'border-red-500' : ''}`}
                     required
                     placeholder="e.g. Senior Software Engineer"
                   />
+                  {errors.title && (
+                    <p className="mt-1 text-sm text-red-600">
+                      {Array.isArray(errors.title) ? errors.title[0] : errors.title}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -131,7 +198,7 @@ const CreateJob = () => {
                       name="job_type"
                       value={formData.job_type}
                       onChange={handleChange}
-                      className="input"
+                      className={`input ${errors.job_type ? 'border-red-500' : ''}`}
                       required
                     >
                       {jobTypes.map(type => (
@@ -140,6 +207,11 @@ const CreateJob = () => {
                         </option>
                       ))}
                     </select>
+                    {errors.job_type && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {Array.isArray(errors.job_type) ? errors.job_type[0] : errors.job_type}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -149,7 +221,7 @@ const CreateJob = () => {
                       name="experience_level"
                       value={formData.experience_level}
                       onChange={handleChange}
-                      className="input"
+                      className={`input ${errors.experience_level ? 'border-red-500' : ''}`}
                       required
                     >
                       {experienceLevels.map(level => (
@@ -158,6 +230,11 @@ const CreateJob = () => {
                         </option>
                       ))}
                     </select>
+                    {errors.experience_level && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {Array.isArray(errors.experience_level) ? errors.experience_level[0] : errors.experience_level}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -171,10 +248,15 @@ const CreateJob = () => {
                       name="location"
                       value={formData.location}
                       onChange={handleChange}
-                      className="input"
+                      className={`input ${errors.location ? 'border-red-500' : ''}`}
                       required
                       placeholder="City, State/Country"
                     />
+                    {errors.location && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {Array.isArray(errors.location) ? errors.location[0] : errors.location}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -184,7 +266,7 @@ const CreateJob = () => {
                       name="category"
                       value={formData.category}
                       onChange={handleChange}
-                      className="input"
+                      className={`input ${errors.category ? 'border-red-500' : ''}`}
                     >
                       <option value="">Select a category</option>
                       {categories.map(category => (
@@ -193,6 +275,11 @@ const CreateJob = () => {
                         </option>
                       ))}
                     </select>
+                    {errors.category && (
+                      <p className="mt-1 text-sm text-red-600">
+                        {Array.isArray(errors.category) ? errors.category[0] : errors.category}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -207,6 +294,11 @@ const CreateJob = () => {
                   <label className="ml-2 block text-sm text-gray-900">
                     Remote work allowed
                   </label>
+                  {errors.remote_allowed && (
+                    <p className="ml-2 mt-1 text-sm text-red-600">
+                      {Array.isArray(errors.remote_allowed) ? errors.remote_allowed[0] : errors.remote_allowed}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -228,10 +320,15 @@ const CreateJob = () => {
                     value={formData.description}
                     onChange={handleChange}
                     rows={6}
-                    className="input"
+                    className={`input ${errors.description ? 'border-red-500' : ''}`}
                     required
                     placeholder="Provide a detailed description of the role, company culture, and what makes this opportunity exciting..."
                   />
+                  {errors.description && (
+                    <p className="mt-1 text-sm text-red-600">
+                      {Array.isArray(errors.description) ? errors.description[0] : errors.description}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -242,39 +339,56 @@ const CreateJob = () => {
                     name="requirements"
                     value={formData.requirements}
                     onChange={handleChange}
-                    rows={5}
-                    className="input"
+                    rows={4}
+                    className={`input ${errors.requirements ? 'border-red-500' : ''}`}
                     required
                     placeholder="List the required qualifications, skills, and experience..."
                   />
+                  {errors.requirements && (
+                    <p className="mt-1 text-sm text-red-600">
+                      {Array.isArray(errors.requirements) ? errors.requirements[0] : errors.requirements}
+                    </p>
+                  )}
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Responsibilities
+                    Responsibilities *
                   </label>
                   <textarea
                     name="responsibilities"
                     value={formData.responsibilities}
                     onChange={handleChange}
-                    rows={5}
-                    className="input"
+                    rows={4}
+                    className={`input ${errors.responsibilities ? 'border-red-500' : ''}`}
+                    required
                     placeholder="Describe the key responsibilities and day-to-day tasks..."
                   />
+                  {errors.responsibilities && (
+                    <p className="mt-1 text-sm text-red-600">
+                      {Array.isArray(errors.responsibilities) ? errors.responsibilities[0] : errors.responsibilities}
+                    </p>
+                  )}
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Required Skills
+                    Required Skills *
                   </label>
                   <input
                     type="text"
                     name="skills_required"
                     value={formData.skills_required}
                     onChange={handleChange}
-                    className="input"
+                    className={`input ${errors.skills_required ? 'border-red-500' : ''}`}
+                    required
                     placeholder="JavaScript, React, Python, etc. (comma-separated)"
                   />
+                  {errors.skills_required && (
+                    <p className="mt-1 text-sm text-red-600">
+                      {Array.isArray(errors.skills_required) ? errors.skills_required[0] : errors.skills_required}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

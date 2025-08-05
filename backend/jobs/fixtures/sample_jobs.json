@@ -1,0 +1,122 @@
+[
+  {
+    "model": "jobs.job",
+    "pk": 1,
+    "fields": {
+      "title": "Senior Python Developer",
+      "description": "We are looking for an experienced Python developer to join our team. You will be responsible for developing and maintaining high-quality software solutions.",
+      "requirements": "5+ years of Python experience, Django/Flask, REST APIs, PostgreSQL, Docker, AWS",
+      "responsibilities": "Develop and maintain web applications, write clean and efficient code, collaborate with cross-functional teams",
+      "company": 1,
+      "category": 1,
+      "job_type": "full_time",
+      "experience_level": "senior",
+      "location": "New York, NY",
+      "remote_allowed": true,
+      "salary_min": 120000,
+      "salary_max": 160000,
+      "currency": "USD",
+      "skills_required": "Python, Django, REST APIs, PostgreSQL, Docker, AWS",
+      "application_deadline": "2023-12-31T23:59:59Z",
+      "status": "active",
+      "created_at": "2023-08-01T10:00:00Z",
+      "updated_at": "2023-08-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 2,
+    "fields": {
+      "title": "Frontend Developer (React)",
+      "description": "Join our team as a Frontend Developer and help us build amazing user experiences with React.",
+      "requirements": "3+ years of React experience, JavaScript/TypeScript, HTML/CSS, Redux, REST APIs",
+      "responsibilities": "Develop and maintain user interfaces, implement responsive designs, optimize performance",
+      "company": 1,
+      "category": 1,
+      "job_type": "full_time",
+      "experience_level": "mid",
+      "location": "San Francisco, CA",
+      "remote_allowed": true,
+      "salary_min": 100000,
+      "salary_max": 150000,
+      "currency": "USD",
+      "skills_required": "React, JavaScript, TypeScript, HTML, CSS, Redux",
+      "application_deadline": "2023-12-15T23:59:59Z",
+      "status": "active",
+      "created_at": "2023-08-02T11:30:00Z",
+      "updated_at": "2023-08-02T11:30:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 3,
+    "fields": {
+      "title": "UX/UI Designer",
+      "description": "We're looking for a talented UX/UI Designer to create amazing user experiences.",
+      "requirements": "Portfolio required, 3+ years of design experience, Figma/Sketch, user research",
+      "responsibilities": "Design user interfaces, create prototypes, conduct user research, collaborate with developers",
+      "company": 1,
+      "category": 2,
+      "job_type": "full_time",
+      "experience_level": "mid",
+      "location": "Austin, TX",
+      "remote_allowed": true,
+      "salary_min": 85000,
+      "salary_max": 130000,
+      "currency": "USD",
+      "skills_required": "UI/UX Design, Figma, Sketch, User Research, Prototyping",
+      "application_deadline": "2023-11-30T23:59:59Z",
+      "status": "active",
+      "created_at": "2023-08-03T09:15:00Z",
+      "updated_at": "2023-08-03T09:15:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 4,
+    "fields": {
+      "title": "Data Scientist",
+      "description": "Join our data science team to extract insights from large datasets and build machine learning models.",
+      "requirements": "Python, Machine Learning, SQL, Data Analysis, Statistics, 3+ years experience",
+      "responsibilities": "Develop ML models, analyze data, create visualizations, collaborate with product teams",
+      "company": 1,
+      "category": 4,
+      "job_type": "full_time",
+      "experience_level": "senior",
+      "location": "Boston, MA",
+      "remote_allowed": true,
+      "salary_min": 110000,
+      "salary_max": 170000,
+      "currency": "USD",
+      "skills_required": "Python, Machine Learning, SQL, Pandas, NumPy, Scikit-learn",
+      "application_deadline": "2023-12-20T23:59:59Z",
+      "status": "active",
+      "created_at": "2023-08-04T14:20:00Z",
+      "updated_at": "2023-08-04T14:20:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 5,
+    "fields": {
+      "title": "Product Manager",
+      "description": "We're looking for a Product Manager to lead the development of our core products.",
+      "requirements": "3+ years of product management experience, Agile/Scrum, strong communication skills",
+      "responsibilities": "Define product strategy, create roadmaps, work with engineering and design teams",
+      "company": 1,
+      "category": 5,
+      "job_type": "full_time",
+      "experience_level": "mid",
+      "location": "Chicago, IL",
+      "remote_allowed": true,
+      "salary_min": 95000,
+      "salary_max": 150000,
+      "currency": "USD",
+      "skills_required": "Product Management, Agile, Scrum, Roadmapping, User Stories",
+      "application_deadline": "2023-12-10T23:59:59Z",
+      "status": "active",
+      "created_at": "2023-08-05T10:30:00Z",
+      "updated_at": "2023-08-05T10:30:00Z"
+    }
+  }
+]

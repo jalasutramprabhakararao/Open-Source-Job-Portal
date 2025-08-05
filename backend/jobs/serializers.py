@@ -1,6 +1,7 @@
 from rest_framework import serializers
+from rest_framework.exceptions import ValidationError
 from .models import Job, JobCategory
-from accounts.serializers import UserSerializer
+from accounts.models import EmployerProfile
 
 class JobCategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -18,8 +19,27 @@ class JobSerializer(serializers.ModelSerializer):
         fields = '__all__'
         read_only_fields = ('company', 'created_at', 'updated_at', 'applications_count')
     
+    def validate(self, attrs):
+        request = self.context.get('request')
+        if request and request.method == 'POST':
+            user = request.user
+            if not hasattr(user, 'employer_profile'):
+                raise ValidationError({
+                    'error': 'Employer profile not found',
+                    'message': 'Please complete your employer profile before posting jobs',
+                    'profile_url': '/employer/profile/complete/'  # Frontend should handle this
+                })
+        return attrs
+        
     def create(self, validated_data):
-        validated_data['company'] = self.context['request'].user
+        user = self.context['request'].user
+        if not hasattr(user, 'employer_profile'):
+            raise ValidationError({
+                'error': 'Employer profile required',
+                'message': 'Please complete your employer profile before posting jobs',
+                'profile_url': '/employer/profile/complete/'
+            })
+        validated_data['company'] = user
         return super().create(validated_data)
 
 class JobListSerializer(serializers.ModelSerializer):

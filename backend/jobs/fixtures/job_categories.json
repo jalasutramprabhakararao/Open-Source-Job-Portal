@@ -1,0 +1,42 @@
+[
+  {
+    "model": "jobs.jobcategory",
+    "pk": 1,
+    "fields": {
+      "name": "Software Development",
+      "description": "Jobs related to software development and programming"
+    }
+  },
+  {
+    "model": "jobs.jobcategory",
+    "pk": 2,
+    "fields": {
+      "name": "Design & Creative",
+      "description": "Jobs in design, creative arts, and multimedia"
+    }
+  },
+  {
+    "model": "jobs.jobcategory",
+    "pk": 3,
+    "fields": {
+      "name": "Marketing & Sales",
+      "description": "Jobs in marketing, sales, and business development"
+    }
+  },
+  {
+    "model": "jobs.jobcategory",
+    "pk": 4,
+    "fields": {
+      "name": "Data Science",
+      "description": "Jobs in data analysis, machine learning, and AI"
+    }
+  },
+  {
+    "model": "jobs.jobcategory",
+    "pk": 5,
+    "fields": {
+      "name": "Business & Management",
+      "description": "Management and business operations roles"
+    }
+  }
+]
